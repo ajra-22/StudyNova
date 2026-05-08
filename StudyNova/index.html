@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StudySphere AI</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-ring"></div>
+    <p>Preparing your productivity space...</p>
+  </div>
+
+  <div class="page-shell theme-light" id="pageShell">
+    <header class="nav-glass">
+      <div class="brand">
+        <span class="logo-dot"></span>
+        <div>
+          <h1>StudySphere AI</h1>
+          <p>Focus Better. Study Smarter.</p>
+        </div>
+      </div>
+      <nav class="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#dashboard">Dashboard</a>
+        <a href="#games">Games</a>
+        <a href="#focus">Focus</a>
+      </nav>
+      <div class="nav-actions">
+        <div class="search-box">
+          <span>🔍</span>
+          <input id="searchInput" type="search" placeholder="Search tasks, notes, goals" />
+        </div>
+        <button class="icon-btn" id="themeToggle" aria-label="Toggle theme">✨</button>
+        <button class="icon-btn notifications" id="notificationBtn" aria-label="Notifications">🔔<span id="notifCount">0</span></button>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-panel" id="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+          <span class="eyebrow">Premium productivity for students</span>
+          <h2>Organize Your Student Life</h2>
+          <p>Tasks, focus sessions, notes, productivity tools, and games — all in one dashboard.</p>
+          <div class="hero-actions">
+            <a href="#dashboard" class="btn btn-primary">Get Started</a>
+            <a href="#games" class="btn btn-secondary">Explore Dashboard</a>
+          </div>
+          <div class="hero-meta">
+            <div>
+              <strong id="dailyStreakHero">0</strong>
+              <span>day streak</span>
+            </div>
+            <div>
+              <strong id="focusMinutesHero">0</strong>
+              <span>focus min today</span>
+            </div>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-card glass-card">
+            <div class="hero-card-title">StudySphere Workspace</div>
+            <div class="hero-card-body">
+              <div class="hero-avatar"></div>
+              <div>
+                <p>Progress Tracker</p>
+                <strong>89% complete</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="floating-shapes">
+          <span class="shape circle"></span>
+          <span class="shape bubble"></span>
+          <span class="shape spark"></span>
+        </div>
+      </section>
+
+      <section class="dashboard-shell" id="dashboard">
+        <aside class="sidebar">
+          <div class="sidebar-top">
+            <div class="sidebar-logo">SS</div>
+            <div>
+              <strong>StudySphere AI</strong>
+              <span>Student HQ</span>
+            </div>
+          </div>
+          <ul class="sidebar-nav">
+            <li class="active"><button data-nav="dashboard"><span>🏠</span>Dashboard</button></li>
+            <li><button data-nav="tasks"><span>🗂️</span>My Tasks</button></li>
+            <li><button data-nav="pomodoro"><span>🍅</span>Pomodoro</button></li>
+            <li><button data-nav="notes"><span>📝</span>Notes</button></li>
+            <li><button data-nav="calendar"><span>🗓️</span>Calendar</button></li>
+            <li><button data-nav="progress"><span>📈</span>Progress</button></li>
+            <li><button data-nav="focus"><span>🎧</span>Focus Mode</button></li>
+            <li><button data-nav="quotes"><span>💬</span>Quotes</button></li>
+            <li><button data-nav="games"><span>🎮</span>Mini Games</button></li>
+            <li><button data-nav="settings"><span>⚙️</span>Settings</button></li>
+          </ul>
+          <div class="sidebar-footer">
+            <button class="btn btn-glow" id="focusModeBtn">Enter Focus Mode</button>
+          </div>
+        </aside>
+
+        <section class="dashboard-main">
+          <div class="overview-grid">
+            <article class="stat-card glass-card">
+              <div class="stat-head">
+                <span>🔥</span>
+                <p>Daily Streak</p>
+              </div>
+              <h3 id="streakCount">0</h3>
+              <p>Keep your study streak alive.</p>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-head">
+                <span>⏰</span>
+                <p>Live Clock</p>
+              </div>
+              <h3 id="liveClock">00:00</h3>
+              <p>Stay on time with every session.</p>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-head">
+                <span>☀️</span>
+                <p>Weather</p>
+              </div>
+              <h3>Sunny 24°C</h3>
+              <p>Perfect study weather mood.</p>
+            </article>
+            <article class="stat-card glass-card">
+              <div class="stat-head">
+                <span>✨</span>
+                <p>Focus Score</p>
+              </div>
+              <h3 id="focusScoreToday">+0 Today</h3>
+              <p>Keep your study momentum strong.</p>
+            </article>
+          </div>
+
+          <div class="tracker-grid">
+            <div class="glass-card progress-tracker-card">
+              <div class="panel-header">
+                <h3>Student Progress Tracker</h3>
+                <button class="btn btn-secondary btn-sm" id="manageStatsBtn">Update Progress</button>
+              </div>
+              <div class="stats-manager hidden" id="statsManager">
+                <div class="stat-input-group">
+                  <label>Attendance (%)</label>
+                  <input type="number" id="inputAttendance" min="0" max="100" placeholder="e.g. 95" />
+                </div>
+                <div class="stat-input-group">
+                  <label>Study Goal (Mins)</label>
+                  <input type="number" id="inputStudyGoal" placeholder="e.g. 300" />
+                </div>
+                <div class="stat-input-group">
+                  <label>Weekly Goals (Count)</label>
+                  <input type="number" id="inputWeeklyGoals" placeholder="e.g. 10" />
+                </div>
+                <button class="btn btn-primary btn-sm" id="saveStatsBtn">Apply Changes</button>
+              </div>
+              <div class="progress-trackers">
+                <div class="circle-chart" data-value="0">
+                  <strong>0%</strong>
+                  <p>Attendance</p>
+                </div>
+                <div class="circle-chart" data-value="0">
+                  <strong>0%</strong>
+                  <p>Assignment</p>
+                </div>
+                <div class="circle-chart" data-value="0">
+                  <strong>0%</strong>
+                  <p>Study Hours</p>
+                </div>
+                <div class="circle-chart" data-value="0">
+                  <strong>0%</strong>
+                  <p>Weekly Goals</p>
+                </div>
+              </div>
+              <canvas id="trackerChart"></canvas>
+            </div>
+
+            <article class="glass-card tasks-panel" id="tasksPanel">
+              <div class="panel-header">
+                <h3>My Tasks</h3>
+                <div class="tag-list">
+                  <span class="tag tag-low">Low</span>
+                  <span class="tag tag-medium">Medium</span>
+                  <span class="tag tag-high">High</span>
+                </div>
+              </div>
+              <div class="task-form">
+                <input id="taskTitle" type="text" placeholder="Task name" />
+                <input id="taskDate" type="date" />
+                <select id="taskPriority">
+                  <option value="Low">Low Priority</option>
+                  <option value="Medium">Medium Priority</option>
+                  <option value="High">High Priority</option>
+                </select>
+                <button class="btn btn-primary" id="addTaskBtn">Add Task</button>
+              </div>
+              <ul class="task-list" id="taskList"></ul>
+            </article>
+          </div>
+
+          <div class="workspace-grid">
+            <section class="glass-card notes-panel">
+              <div class="panel-header">
+                <h3>Notes</h3>
+                <button class="btn btn-secondary" id="newNoteBtn">New Note</button>
+              </div>
+              <div class="notes-grid" id="notesGrid"></div>
+            </section>
+
+            <section class="glass-card calendar-panel">
+              <div class="panel-header">
+                <h3>Calendar</h3>
+                <button class="btn btn-secondary" id="addEventBtn">Add Event</button>
+              </div>
+              <div class="calendar-widget">
+                <div class="calendar-header">
+                  <button id="prevMonth">‹</button>
+                  <div>
+                    <strong id="calendarMonth">April 2026</strong>
+                    <span id="calendarYear">2026</span>
+                  </div>
+                  <button id="nextMonth">›</button>
+                </div>
+                <div class="calendar-grid" id="calendarGrid"></div>
+              </div>
+              <div class="event-summary" id="eventSummary"></div>
+            </section>
+          </div>
+
+          <div class="focus-and-quotes">
+            <section class="glass-card pomodoro-panel">
+              <div class="panel-header">
+                <h3>Pomodoro Timer</h3>
+                <span id="timerMode">Focus</span>
+              </div>
+              <div class="pomodoro-display">
+                <svg viewBox="0 0 220 220">
+                  <circle cx="110" cy="110" r="100" class="ring-bg" />
+                  <circle cx="110" cy="110" r="100" class="ring" id="timerRing" />
+                </svg>
+                <div class="timer-value" id="pomodoroDisplay">25:00</div>
+              </div>
+              <div class="pomodoro-controls">
+                <button class="btn btn-primary" id="startTimerBtn">Start</button>
+                <button class="btn btn-soft" id="pauseTimerBtn">Pause</button>
+                <button class="btn btn-secondary" id="resetTimerBtn">Reset</button>
+              </div>
+              <div class="timer-quote" id="timerQuote">“Small progress is still progress.”</div>
+            </section>
+
+            <section class="glass-card quotes-panel" id="quotes">
+              <div class="panel-header">
+                <h3>Motivational Quotes</h3>
+              </div>
+              <div class="quote-slider" id="quoteSlider"></div>
+            </section>
+          </div>
+
+          <section class="glass-card games-panel" id="games">
+            <div class="panel-header">
+              <h3>Mini Games Zone</h3>
+              <p>Relax and refresh with games built for students.</p>
+            </div>
+            <div class="games-tabs">
+              <button class="tab active" data-game="sudoku">Sudoku</button>
+              <button class="tab" data-game="snake">Snake</button>
+              <button class="tab" data-game="tictactoe">Tic Tac Toe</button>
+            </div>
+            <div class="game-content" id="gameContent"></div>
+          </section>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <div class="focus-overlay" id="focusOverlay">
+    <div class="focus-panel">
+      <button class="close-btn" id="closeFocus">✕</button>
+      <div class="focus-header">
+        <h2>Focus Mode</h2>
+        <span>Minimal workspace for deep study.</span>
+      </div>
+      <div class="focus-clock" id="focusClock">00:00:00</div>
+      <div class="focus-quote">“Study now, shine later.”</div>
+      <div class="focus-actions">
+        <button class="btn btn-soft" id="toggleRainBtn">Toggle Rain</button>
+      </div>
+      <div class="focus-stats">
+        <div><strong id="focusSessionCount">0</strong><span>Sessions</span></div>
+        <div><strong id="focusMinutesTotal">0</strong><span>Minutes</span></div>
+        <div><strong id="focusTasksDone">0</strong><span>Tasks Done</span></div>
+      </div>
+      <div class="focus-background" id="focusBackground"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
